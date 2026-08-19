@@ -1,4 +1,4 @@
-# Landkeeper Frontend — PM2 Deployment Guide
+# NextJs — PM2 Deployment Guide
 
 This document contains the required commands for deploying and updating the Landkeeper frontend on the server.
 
@@ -7,13 +7,13 @@ This document contains the required commands for deploying and updating the Land
 Run these commands only for the initial setup:
 
 ```bash
-cd /var/www/landkeeper-frontend
+cd /var/www/project-name
 npm install
 npm run build
 
 npm install -g pm2
 
-pm2 start npm --name landkeeper-frontend -- start
+pm2 start npm --name project-name -- start
 pm2 status
 pm2 startup
 ```
@@ -49,7 +49,7 @@ pm2 status
 Restart the application:
 
 ```bash
-pm2 restart landkeeper-frontend
+pm2 restart project-name
 ```
 
 ---
@@ -59,11 +59,11 @@ pm2 restart landkeeper-frontend
 Use these commands whenever new code is pushed to the `main` branch:
 
 ```bash
-cd /var/www/landkeeper-frontend
+cd /var/www/project-name
 git pull origin main
 npm install
 npm run build
-pm2 restart landkeeper-frontend
+pm2 restart project-name
 pm2 status
 ```
 
@@ -82,19 +82,19 @@ pm2 status
 Show live logs:
 
 ```bash
-pm2 logs landkeeper-frontend
+pm2 logs project-name
 ```
 
 Show the last 100 log lines:
 
 ```bash
-pm2 logs landkeeper-frontend --lines 100
+pm2 logs project-name --lines 100
 ```
 
 Useful additional commands:
 
 ```bash
-pm2 show landkeeper-frontend
+pm2 show project-name
 pm2 monit
 ```
 
@@ -105,18 +105,18 @@ pm2 monit
 For normal code deployment, these are the main commands:
 
 ```bash
-cd /var/www/landkeeper-frontend
+cd /var/www/project-name
 git pull origin main
 npm install
 npm run build
-pm2 restart landkeeper-frontend
+pm2 restart project-name
 pm2 status
 ```
 
 If the deployment fails, check:
 
 ```bash
-pm2 logs landkeeper-frontend --lines 100
+pm2 logs project-name --lines 100
 ```
 
 Then fix the reported issue and run the deployment commands again.
