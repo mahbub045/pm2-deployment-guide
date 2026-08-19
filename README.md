@@ -7,7 +7,7 @@ This document contains the required commands for deploying and updating the Land
 Run these commands only for the initial setup:
 
 ```bash
-cd /var/www/project-name(project directory)
+cd /var/www/project-name //(project directory)
 npm install
 npm run build
 
